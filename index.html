@@ -1,0 +1,1053 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>🎉 Gabi's Birthday 🎉</title>
+    <style>
+        /* Importar fuentes bonitas */
+        @import url('https://fonts.googleapis.com/css2?family=Pacifico&family=Poppins:wght@300;400;600&display=swap');
+        
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: 'Poppins', sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+            overflow-x: hidden;
+            position: relative;
+        }
+        
+        /* Elementos decorativos de fondo */
+        .star {
+            position: fixed;
+            background: white;
+            border-radius: 50%;
+            animation: twinkle 3s infinite;
+            pointer-events: none;
+        }
+        
+        @keyframes twinkle {
+            0%, 100% { opacity: 0.3; transform: scale(1); }
+            50% { opacity: 1; transform: scale(1.2); }
+        }
+        
+        /* Confeti flotante */
+        .confetti {
+            position: fixed;
+            width: 10px;
+            height: 10px;
+            background: #f0f;
+            pointer-events: none;
+            animation: fall 4s linear infinite;
+        }
+        
+        @keyframes fall {
+            0% {
+                transform: translateY(-10vh) rotate(0deg);
+                opacity: 1;
+            }
+            100% {
+                transform: translateY(110vh) rotate(720deg);
+                opacity: 0.5;
+            }
+        }
+        
+        /* Confeti con formas diferentes */
+        .confetti.square {
+            border-radius: 0;
+        }
+        
+        .confetti.circle {
+            border-radius: 50%;
+        }
+        
+        .confetti.triangle {
+            width: 0;
+            height: 0;
+            background: transparent;
+            border-left: 5px solid transparent;
+            border-right: 5px solid transparent;
+            border-bottom: 10px solid #f0f;
+        }
+        
+        /* Container principal */
+        .container {
+            max-width: 800px;
+            margin: 0 auto;
+            padding: 20px;
+            position: relative;
+            z-index: 1;
+        }
+        
+        /* Tarjeta principal */
+        .invitation-card {
+            background: rgba(255, 255, 255, 0.98);
+            border-radius: 35px;
+            padding: 50px;
+            margin: 20px 0;
+            box-shadow: 0 25px 80px rgba(102, 126, 234, 0.4), 0 0 50px rgba(192, 132, 252, 0.2);
+            animation: fadeIn 1s ease-in;
+            backdrop-filter: blur(15px);
+            border: 3px solid rgba(192, 132, 252, 0.3);
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .invitation-card::before {
+            content: '';
+            position: absolute;
+            top: -50%;
+            left: -50%;
+            width: 200%;
+            height: 200%;
+            background: radial-gradient(circle, rgba(192, 132, 252, 0.05) 0%, transparent 70%);
+            animation: rotate-slow 15s linear infinite;
+        }
+        
+        @keyframes fadeIn {
+            from {
+                opacity: 0;
+                transform: translateY(30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+        
+        /* Título principal */
+        .main-title {
+            font-family: 'Pacifico', cursive;
+            font-size: 3em;
+            text-align: center;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            margin-bottom: 10px;
+            animation: bounce 2s infinite;
+        }
+        
+        @keyframes bounce {
+            0%, 20%, 50%, 80%, 100% { 
+                transform: translateY(0); 
+            }
+            40% { 
+                transform: translateY(-15px); 
+            }
+            60% { 
+                transform: translateY(-8px); 
+            }
+        }
+        
+        @keyframes shake {
+            0%, 100% { transform: rotate(0deg); }
+            25% { transform: rotate(-3deg); }
+            75% { transform: rotate(3deg); }
+        }
+        
+        .subtitle {
+            text-align: center;
+            color: #764ba2;
+            font-size: 1.2em;
+            margin-bottom: 30px;
+            font-weight: 300;
+            opacity: 0;
+            animation: fadeInDelay 1s ease forwards;
+            animation-delay: 0.5s;
+        }
+        
+        @keyframes fadeInDelay {
+            from {
+                opacity: 0;
+                transform: translateY(-10px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+        
+        /* Secciones de información */
+        .info-section {
+            margin: 30px 0;
+            padding: 20px;
+            background: linear-gradient(135deg, #f5f3ff 0%, #ede9fe 100%);
+            border-radius: 15px;
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+            opacity: 0;
+            animation: slideInUp 0.6s ease forwards;
+        }
+        
+        .info-section:nth-child(1) { animation-delay: 0.1s; }
+        .info-section:nth-child(2) { animation-delay: 0.2s; }
+        .info-section:nth-child(3) { animation-delay: 0.3s; }
+        .info-section:nth-child(4) { animation-delay: 0.4s; }
+        .info-section:nth-child(5) { animation-delay: 0.5s; }
+        .info-section:nth-child(6) { animation-delay: 0.6s; }
+        .info-section:nth-child(7) { animation-delay: 0.7s; }
+        
+        @keyframes slideInUp {
+            from {
+                opacity: 0;
+                transform: translateY(30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+        
+        .info-section:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 25px rgba(118, 75, 162, 0.2);
+        }
+        
+        .info-title {
+            font-size: 1.5em;
+            color: #5b21b6;
+            margin-bottom: 15px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+        
+        .info-content {
+            color: #4c1d95;
+            font-size: 1.1em;
+            line-height: 1.6;
+        }
+        
+        /* Cuenta regresiva */
+        .countdown {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 15px;
+            margin-top: 20px;
+        }
+        
+        .countdown-item {
+            background: linear-gradient(135deg, #ffffff 0%, #faf5ff 100%);
+            padding: 20px 15px;
+            border-radius: 15px;
+            text-align: center;
+            box-shadow: 0 8px 20px rgba(124, 58, 237, 0.15);
+            border: 2px solid #e9d5ff;
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+        }
+        
+        .countdown-item:hover {
+            transform: translateY(-5px) scale(1.05);
+            box-shadow: 0 12px 30px rgba(124, 58, 237, 0.3);
+            border-color: #c084fc;
+        }
+        
+        .countdown-number {
+            font-size: 2.5em;
+            font-weight: 700;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            display: block;
+            text-shadow: 0 5px 15px rgba(102, 126, 234, 0.3);
+        }
+        
+        .countdown-label {
+            font-size: 0.85em;
+            color: #7c3aed;
+            text-transform: uppercase;
+            margin-top: 8px;
+            font-weight: 600;
+            letter-spacing: 1px;
+        }
+        
+        /* Calendario visual */
+        .calendar {
+            background: linear-gradient(135deg, #ffffff 0%, #f5f3ff 100%);
+            padding: 25px;
+            border-radius: 20px;
+            text-align: center;
+            margin-top: 15px;
+            box-shadow: 0 10px 30px rgba(124, 58, 237, 0.2);
+            border: 3px solid #c084fc;
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .calendar::before {
+            content: '📅';
+            position: absolute;
+            top: 10px;
+            right: 10px;
+            font-size: 2em;
+            opacity: 0.3;
+        }
+        
+        .calendar-month {
+            font-size: 1.4em;
+            color: #7c3aed;
+            font-weight: 700;
+            margin-bottom: 15px;
+            text-transform: uppercase;
+            letter-spacing: 3px;
+        }
+        
+        .calendar-day {
+            font-size: 4em;
+            color: #5b21b6;
+            font-weight: 800;
+            animation: pulse 2s infinite;
+            text-shadow: 0 5px 15px rgba(124, 58, 237, 0.3);
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+        
+        @keyframes pulse {
+            0%, 100% { transform: scale(1); }
+            50% { transform: scale(1.1); }
+        }
+        
+        /* Nota de horario importante */
+        .important-note {
+            background: linear-gradient(135deg, #fef3c7 0%, #fde68a 100%);
+            border-left: 4px solid #f59e0b;
+            padding: 15px;
+            border-radius: 10px;
+            margin-top: 15px;
+            font-size: 0.95em;
+            color: #92400e;
+        }
+        
+        /* Botón de mapa */
+        .map-container {
+            width: 100%;
+            height: 300px;
+            border-radius: 15px;
+            overflow: hidden;
+            margin: 20px 0;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.2);
+            border: 3px solid #c084fc;
+            transition: all 0.4s ease;
+            position: relative;
+        }
+        
+        .map-container::after {
+            content: '';
+            position: absolute;
+            top: -50%;
+            left: -50%;
+            width: 200%;
+            height: 200%;
+            background: linear-gradient(
+                45deg,
+                transparent 30%,
+                rgba(255, 255, 255, 0.3) 50%,
+                transparent 70%
+            );
+            transform: rotate(45deg);
+            animation: shine 3s ease-in-out infinite;
+        }
+        
+        @keyframes shine {
+            0% {
+                left: -50%;
+            }
+            100% {
+                left: 150%;
+            }
+        }
+        
+        .map-container:hover {
+            transform: scale(1.02) translateY(-5px);
+            box-shadow: 0 20px 50px rgba(192, 132, 252, 0.5);
+            border-color: #e879f9;
+        }
+        
+        .map-container iframe {
+            width: 100%;
+            height: 100%;
+            border: none;
+        }
+        
+        .map-button {
+            display: inline-block;
+            margin-top: 15px;
+            padding: 15px 35px;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            text-decoration: none;
+            border-radius: 30px;
+            font-weight: 600;
+            font-size: 1.1em;
+            transition: all 0.3s ease;
+            box-shadow: 0 8px 20px rgba(102, 126, 234, 0.4);
+            position: relative;
+            overflow: hidden;
+            animation: pulse-button 3s ease-in-out infinite;
+        }
+        
+        .map-button::before {
+            content: '';
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            width: 0;
+            height: 0;
+            border-radius: 50%;
+            background: rgba(255, 255, 255, 0.3);
+            transform: translate(-50%, -50%);
+            transition: width 0.6s, height 0.6s;
+        }
+        
+        .map-button:hover::before {
+            width: 300px;
+            height: 300px;
+        }
+        
+        .map-button:hover {
+            transform: translateY(-5px) scale(1.08);
+            box-shadow: 0 15px 35px rgba(102, 126, 234, 0.6);
+            background: linear-gradient(135deg, #764ba2 0%, #667eea 100%);
+        }
+        
+        @keyframes pulse-button {
+            0%, 100% { 
+                box-shadow: 0 8px 20px rgba(102, 126, 234, 0.4);
+            }
+            50% { 
+                box-shadow: 0 8px 30px rgba(118, 75, 162, 0.6);
+            }
+        }
+        
+        /* Lista de actividades */
+        .activities-list {
+            list-style: none;
+            margin-top: 15px;
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 15px;
+        }
+        
+        .activities-list li {
+            padding: 20px;
+            margin: 0;
+            background: linear-gradient(135deg, #ffffff 0%, #faf5ff 100%);
+            border-radius: 15px;
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+            font-size: 1.15em;
+            color: #5b21b6;
+            font-weight: 500;
+            text-align: center;
+            box-shadow: 0 5px 15px rgba(124, 58, 237, 0.1);
+            border: 2px solid #e9d5ff;
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .activities-list li::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(90deg, transparent, rgba(192, 132, 252, 0.2), transparent);
+            transition: left 0.5s ease;
+        }
+        
+        .activities-list li:hover::before {
+            left: 100%;
+        }
+        
+        .activities-list li:hover {
+            transform: translateY(-5px) scale(1.05);
+            box-shadow: 0 10px 25px rgba(124, 58, 237, 0.3);
+            border-color: #c084fc;
+        }
+        
+        /* Control de música flotante */
+        .music-control {
+            position: fixed;
+            bottom: 30px;
+            right: 30px;
+            width: 60px;
+            height: 60px;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            border-radius: 50%;
+            border: none;
+            color: white;
+            font-size: 24px;
+            cursor: pointer;
+            box-shadow: 0 5px 20px rgba(102, 126, 234, 0.5);
+            transition: all 0.3s ease;
+            z-index: 1000;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            animation: float-music 3s ease-in-out infinite;
+        }
+        
+        @keyframes float-music {
+            0%, 100% {
+                transform: translateY(0px);
+                box-shadow: 0 5px 20px rgba(102, 126, 234, 0.5);
+            }
+            50% {
+                transform: translateY(-10px);
+                box-shadow: 0 15px 30px rgba(102, 126, 234, 0.7);
+            }
+        }
+        
+        .music-control:hover {
+            transform: scale(1.15) rotate(10deg);
+        }
+        
+        .music-control.playing {
+            animation: rotate 2s linear infinite, float-music 3s ease-in-out infinite;
+            box-shadow: 0 5px 30px rgba(192, 132, 252, 0.8);
+        }
+        
+        .music-control::before {
+            content: '';
+            position: absolute;
+            width: 100%;
+            height: 100%;
+            border-radius: 50%;
+            border: 2px solid #e879f9;
+            animation: ripple 1.5s ease-out infinite;
+        }
+        
+        .music-control.playing::before {
+            animation: ripple 1s ease-out infinite;
+        }
+        
+        @keyframes ripple {
+            0% {
+                transform: scale(1);
+                opacity: 1;
+            }
+            100% {
+                transform: scale(1.8);
+                opacity: 0;
+            }
+        }
+        
+        @keyframes rotate {
+            from { transform: rotate(0deg); }
+            to { transform: rotate(360deg); }
+        }
+        
+        /* Responsive */
+        @media (max-width: 768px) {
+            .main-title {
+                font-size: 2.2em;
+            }
+            
+            .invitation-card {
+                padding: 30px;
+                border-radius: 25px;
+            }
+            
+            .countdown {
+                grid-template-columns: repeat(2, 1fr);
+            }
+            
+            .info-title {
+                font-size: 1.4em;
+            }
+            
+            .info-content {
+                font-size: 1em;
+            }
+            
+            .party-title {
+                font-size: 1.5em;
+            }
+            
+            .party-time {
+                font-size: 2em;
+            }
+            
+            .contribution-items {
+                grid-template-columns: 1fr;
+            }
+            
+            .contribution-title {
+                font-size: 1.3em;
+            }
+            
+            .calendar-day {
+                font-size: 3em;
+            }
+            
+            .map-container {
+                height: 250px;
+            }
+            
+            .activities-list {
+                grid-template-columns: 1fr;
+            }
+            
+            .countdown-number {
+                font-size: 2em;
+            }
+        }
+        
+        /* Sección especial de contribuciones */
+        .contribution-section {
+            background: linear-gradient(135deg, #fef3c7 0%, #fde68a 100%);
+            border: 3px dashed #f59e0b;
+            padding: 25px;
+            border-radius: 20px;
+            margin: 30px 0;
+            text-align: center;
+            animation: fadeIn 1s ease-in;
+        }
+        
+        .contribution-title {
+            font-size: 1.6em;
+            color: #92400e;
+            margin-bottom: 15px;
+            font-weight: 600;
+        }
+        
+        .contribution-items {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 15px;
+            margin-top: 20px;
+        }
+        
+        .contribution-item {
+            background: white;
+            padding: 20px;
+            border-radius: 15px;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+            transition: transform 0.3s ease;
+        }
+        
+        .contribution-item:hover {
+            transform: translateY(-5px) scale(1.05);
+        }
+        
+        .contribution-icon {
+            font-size: 2.5em;
+            margin-bottom: 10px;
+        }
+        
+        .contribution-text {
+            color: #92400e;
+            font-weight: 500;
+            font-size: 1.1em;
+        }
+        
+        /* Sección de discotequeada especial */
+        .party-section {
+            background: linear-gradient(135deg, #1e1b4b 0%, #312e81 100%);
+            color: white;
+            padding: 30px;
+            border-radius: 20px;
+            margin: 30px 0;
+            text-align: center;
+            box-shadow: 0 20px 40px rgba(0, 0, 0, 0.3);
+            position: relative;
+            overflow: hidden;
+            animation: fadeIn 1s ease-in;
+        }
+        
+        .party-section::before {
+            content: '';
+            position: absolute;
+            top: -50%;
+            left: -50%;
+            width: 200%;
+            height: 200%;
+            background: radial-gradient(circle, rgba(167, 139, 250, 0.2) 0%, transparent 70%);
+            animation: rotate-slow 10s linear infinite;
+        }
+        
+        @keyframes rotate-slow {
+            from { transform: rotate(0deg); }
+            to { transform: rotate(360deg); }
+        }
+        
+        .party-content {
+            position: relative;
+            z-index: 1;
+        }
+        
+        .party-title {
+            font-size: 2em;
+            margin-bottom: 15px;
+            animation: neon-glow 2s ease-in-out infinite;
+        }
+        
+        @keyframes neon-glow {
+            0%, 100% { text-shadow: 0 0 10px #a78bfa, 0 0 20px #a78bfa, 0 0 30px #a78bfa; }
+            50% { text-shadow: 0 0 20px #c084fc, 0 0 30px #c084fc, 0 0 40px #c084fc; }
+        }
+        
+        .party-time {
+            font-size: 3em;
+            font-weight: 700;
+            margin: 20px 0;
+            color: #fde68a;
+            text-shadow: 0 0 20px rgba(253, 230, 138, 0.5);
+        }
+        
+        .party-description {
+            font-size: 1.2em;
+            color: #e9d5ff;
+            line-height: 1.6;
+        }
+        
+        /* Mejoras visuales generales */
+        .info-section {
+            margin: 30px 0;
+            padding: 25px;
+            background: linear-gradient(135deg, #faf5ff 0%, #f3e8ff 100%);
+            border-radius: 20px;
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+            border: 2px solid transparent;
+        }
+        
+        .info-section:hover {
+            transform: translateY(-8px);
+            box-shadow: 0 15px 35px rgba(118, 75, 162, 0.3);
+            border-color: #c084fc;
+        }
+        
+        .info-title {
+            font-size: 1.7em;
+            color: #5b21b6;
+            margin-bottom: 18px;
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            font-weight: 600;
+        }
+        
+        /* Decoración adicional */
+        .heart {
+            position: fixed;
+            color: #e879f9;
+            font-size: 20px;
+            animation: float-up 3s ease-in infinite;
+            pointer-events: none;
+        }
+        
+        @keyframes float-up {
+            0% {
+                opacity: 1;
+                transform: translateY(0) scale(1);
+            }
+            100% {
+                opacity: 0;
+                transform: translateY(-100vh) scale(0.5);
+            }
+        }
+        
+        /* Efectos adicionales para el título */
+        .main-title {
+            font-family: 'Pacifico', cursive;
+            font-size: 3.2em;
+            text-align: center;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 50%, #e879f9 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            margin-bottom: 10px;
+            animation: bounce 2s infinite;
+            text-shadow: 0 5px 15px rgba(102, 126, 234, 0.3);
+        }
+    </style>
+</head>
+<body>
+    <!-- Elementos decorativos -->
+    <div id="stars-container"></div>
+    <div id="confetti-container"></div>
+    <div id="hearts-container"></div>
+    
+    <!-- Audio de fondo (puedes reemplazar el src con tu canción) -->
+    <audio id="backgroundMusic" loop>
+        <source src="Lady Gaga - Poker Face (Español) Cruella.mp3" type="audio/mpeg">
+        <!-- Reemplaza con tu canción de cumpleaños favorita -->
+    </audio>
+    
+    <!-- Control de música flotante -->
+    <button class="music-control" id="musicToggle">
+        🎵
+    </button>
+    
+    <div class="container">
+        <div class="invitation-card">
+            <!-- Título principal -->
+            <h1 class="main-title">🎉 Gabi's Birthday 🎉</h1>
+            <p class="subtitle">Cumpleaños Gabi</p>
+            
+            <!-- Fecha -->
+            <div class="info-section">
+                <h2 class="info-title">📅 Fecha</h2>
+                <div class="calendar">
+                    <div class="calendar-month">ENERO</div>
+                    <div class="calendar-day">31</div>
+                </div>
+                
+                <!-- Cuenta regresiva -->
+                <div class="countdown" id="countdown">
+                    <div class="countdown-item">
+                        <span class="countdown-number" id="days">0</span>
+                        <span class="countdown-label">Días</span>
+                    </div>
+                    <div class="countdown-item">
+                        <span class="countdown-number" id="hours">0</span>
+                        <span class="countdown-label">Horas</span>
+                    </div>
+                    <div class="countdown-item">
+                        <span class="countdown-number" id="minutes">0</span>
+                        <span class="countdown-label">Minutos</span>
+                    </div>
+                    <div class="countdown-item">
+                        <span class="countdown-number" id="seconds">0</span>
+                        <span class="countdown-label">Segundos</span>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Horario -->
+            <div class="info-section">
+                <h2 class="info-title">⏰ Horario</h2>
+                <div class="info-content">
+                    <strong style="font-size: 1.3em;">8:00 PM</strong>
+                    <div class="important-note">
+                        <strong>⚠️ Importante:</strong> 8:00 pm si deseas comer, a partir de las 9:00 pm venir comiendo. No insistir.
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Lugar -->
+            <div class="info-section">
+                <h2 class="info-title">📍 Lugar</h2>
+                <div class="info-content">
+                    <p style="font-size: 1.4em; margin-bottom: 15px; font-weight: 600; color: #5b21b6;">Mi casita 🏡</p>
+                    
+                    <!-- Miniatura del mapa -->
+                    <div class="map-container">
+                        <iframe 
+                            id="mapFrame"
+                            src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3988.819688171745!2d-71.96746768573515!3d-13.531466090533677!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x916dd5d826d4c4e7%3A0x3d3d3d3d3d3d3d3d!2sCusco%2C%20Peru!5e0!3m2!1sen!2sus!4v1234567890123!5m2!1sen!2sus"
+                            allowfullscreen="" 
+                            loading="lazy" 
+                            referrerpolicy="no-referrer-when-downgrade">
+                        </iframe>
+                    </div>
+                    
+                    <!-- Reemplaza el href con el link de Google Maps -->
+                    <a href="https://www.google.com/maps?q=-13.519358074401945,-71.96162239159116" target="_blank" class="map-button">
+                        📍 Abrir en Google Maps
+                    </a>
+                </div>
+            </div>
+            
+            <!-- Actividades -->
+            <div class="info-section">
+                <h2 class="info-title">🎈 Actividades</h2>
+                <ul class="activities-list">
+                    <li>🥳 Juegos</li>
+                    <li>🥳 Exposiciones randoms</li>
+                    <li>🥳 Kahoot</li>
+                    <li>🥳 Bingo social</li>
+                </ul>
+            </div>
+            
+            <!-- Contribuciones -->
+            <div class="contribution-section">
+                <h2 class="contribution-title">🎁 ¡Tu Contribución es Bienvenida!</h2>
+                <p style="color: #92400e; margin: 10px 0; font-size: 1.05em;">
+                    Para hacer esta celebración aún más especial
+                </p>
+                <div class="contribution-items">
+                    <div class="contribution-item">
+                        <div class="contribution-icon">🍾</div>
+                        <div class="contribution-text">Bebida de tu preferencia</div>
+                    </div>
+                    <div class="contribution-item">
+                        <div class="contribution-icon">🎁</div>
+                        <div class="contribution-text">Un detalle especial</div>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Discotequeada -->
+            <div class="party-section">
+                <div class="party-content">
+                    <h2 class="party-title">✨ DISCOTEQUEADA ✨</h2>
+                    <div class="party-time">11:00 PM</div>
+                    <p class="party-description">
+                        🎶 La noche continúa con la mejor música 🎶<br>
+                        💃 ¡Prepárate para bailar hasta el amanecer! 🕺
+                    </p>
+                </div>
+            </div>
+        </div>
+    </div>
+    
+    <script>
+        // ========== CONFIGURACIÓN EDITABLE ==========
+        
+        // Fecha del evento (Año, Mes-1, Día, Hora, Minutos)
+        const eventDate = new Date(2026, 0, 31, 20, 0, 0); // 31 de enero 2026, 8:00 PM
+        
+        // CONFIGURACIÓN DEL MAPA
+        // Para obtener tu URL de embed de Google Maps:
+        // 1. Ve a https://www.google.com/maps
+        // 2. Busca tu dirección
+        // 3. Haz clic en "Compartir" > "Insertar un mapa"
+        // 4. Copia el src del iframe y pégalo aquí abajo
+        const mapEmbedURL = "https://www.google.com/maps/embed?pb=!1m17!1m12!1m3!1d1289.2999151994989!2d-71.96277806533227!3d-13.519335693106848!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m2!1m1!2zMTPCsDMxJzA5LjYiUyA3McKwNTcnNDEuNiJX!5e1!3m2!1ses-419!2spe!4v1769667082649!5m2!1ses-419!2spe";
+        document.getElementById('mapFrame').src = mapEmbedURL;
+        
+        // Link de Google Maps para el botón (editable)
+        const mapLink = "https://maps.app.goo.gl/qabgN9QqsVXVgVN98";
+        document.querySelector('.map-button').href = mapLink;
+        
+        // URL de la música de fondo (editable)
+        const musicURL = "Lady Gaga - Poker Face (Español) Cruella.mp3";
+        document.getElementById('backgroundMusic').src = musicURL;
+        
+        // ============================================
+        
+        // Cuenta regresiva
+        function updateCountdown() {
+            const now = new Date().getTime();
+            const distance = eventDate - now;
+            
+            if (distance < 0) {
+                document.getElementById('countdown').innerHTML = 
+                    '<div style="grid-column: 1/-1; font-size: 1.5em; color: #7c3aed;">🎉 ¡Es hoy! 🎉</div>';
+                return;
+            }
+            
+            const days = Math.floor(distance / (1000 * 60 * 60 * 24));
+            const hours = Math.floor((distance % (1000 * 60 * 60 * 24)) / (1000 * 60 * 60));
+            const minutes = Math.floor((distance % (1000 * 60 * 60)) / (1000 * 60));
+            const seconds = Math.floor((distance % (1000 * 60)) / 1000);
+            
+            document.getElementById('days').textContent = days;
+            document.getElementById('hours').textContent = hours;
+            document.getElementById('minutes').textContent = minutes;
+            document.getElementById('seconds').textContent = seconds;
+        }
+        
+        // Actualizar cuenta regresiva cada segundo
+        updateCountdown();
+        setInterval(updateCountdown, 1000);
+        
+        // Control de música
+        const music = document.getElementById('backgroundMusic');
+        const musicToggle = document.getElementById('musicToggle');
+        let musicStarted = false;
+        
+        function startMusic() {
+            if (!musicStarted) {
+                music.play().catch(e => console.log('Autoplay bloqueado:', e));
+                musicStarted = true;
+                musicToggle.classList.add('playing');
+            }
+        }
+        
+        // Intentar reproducir música con la primera interacción
+        document.addEventListener('click', startMusic, { once: true });
+        document.addEventListener('touchstart', startMusic, { once: true });
+        document.addEventListener('scroll', startMusic, { once: true });
+        
+        // Toggle de música
+        musicToggle.addEventListener('click', function(e) {
+            e.stopPropagation();
+            if (music.paused) {
+                music.play();
+                musicToggle.classList.add('playing');
+                musicToggle.textContent = '🎵';
+            } else {
+                music.pause();
+                musicToggle.classList.remove('playing');
+                musicToggle.textContent = '🔇';
+            }
+        });
+        
+        // Generar estrellitas
+        function createStars() {
+            const container = document.getElementById('stars-container');
+            for (let i = 0; i < 50; i++) {
+                const star = document.createElement('div');
+                star.className = 'star';
+                star.style.width = Math.random() * 3 + 'px';
+                star.style.height = star.style.width;
+                star.style.left = Math.random() * 100 + '%';
+                star.style.top = Math.random() * 100 + '%';
+                star.style.animationDelay = Math.random() * 3 + 's';
+                container.appendChild(star);
+            }
+        }
+        
+        // Generar confeti
+        function createConfetti() {
+            const container = document.getElementById('confetti-container');
+            const colors = ['#a78bfa', '#c084fc', '#e879f9', '#f0abfc', '#fae8ff', '#fde68a', '#fef3c7'];
+            const shapes = ['square', 'circle', 'triangle'];
+            
+            setInterval(() => {
+                const confetti = document.createElement('div');
+                confetti.className = 'confetti ' + shapes[Math.floor(Math.random() * shapes.length)];
+                confetti.style.left = Math.random() * 100 + '%';
+                confetti.style.top = '-10px';
+                
+                const color = colors[Math.floor(Math.random() * colors.length)];
+                if (confetti.classList.contains('triangle')) {
+                    confetti.style.borderBottomColor = color;
+                } else {
+                    confetti.style.backgroundColor = color;
+                }
+                
+                confetti.style.animationDuration = (Math.random() * 3 + 2) + 's';
+                confetti.style.opacity = Math.random() * 0.7 + 0.3;
+                confetti.style.animationDelay = Math.random() * 0.5 + 's';
+                
+                container.appendChild(confetti);
+                
+                setTimeout(() => confetti.remove(), 5000);
+            }, 200);
+        }
+        
+        // Generar corazones flotantes
+        function createHearts() {
+            const container = document.getElementById('hearts-container');
+            
+            setInterval(() => {
+                const heart = document.createElement('div');
+                heart.className = 'heart';
+                heart.textContent = '💜';
+                heart.style.left = Math.random() * 100 + '%';
+                heart.style.bottom = '-30px';
+                heart.style.animationDuration = (Math.random() * 2 + 3) + 's';
+                container.appendChild(heart);
+                
+                setTimeout(() => heart.remove(), 3000);
+            }, 2000);
+        }
+        
+        // Inicializar decoraciones
+        createStars();
+        createConfetti();
+        createHearts();
+    </script>
+</body>
+</html>
